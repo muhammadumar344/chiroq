@@ -1,0 +1,91 @@
+:root {
+  --night: #1420ea;
+  --cobalt: #1a22e6;
+  --deep: #0d1296;
+  --sun: #ffd23f;
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --text: 'Instrument Sans Variable', system-ui, sans-serif;
+  --side: clamp(1.15rem, 4.2vw, 4.2rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* The colour of the strip the scrollbar leaves empty while a flat is open */
+html:has(dialog[open]) body {
+  background: var(--sun);
+}
+
+body {
+  margin: 0;
+  color: var(--cobalt);
+  font: 1.05rem/1.5 var(--text);
+  background: var(--night);
+  -webkit-font-smoothing: antialiased;
+}
+
+h2 {
+  margin: 0;
+  font: 900 clamp(2.2rem, 5vw, 5.2rem) / 0.95 var(--display);
+  font-stretch: 122%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.skip {
+  position: fixed;
+  z-index: 10;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  color: var(--cobalt);
+  font-weight: 600;
+  background: #fff;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+a:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.2rem 3rem;
+  padding: 2.4rem var(--side) 2.8rem;
+  color: #fff;
+  background: var(--night);
+}
+
+footer p {
+  max-width: 40rem;
+  margin: 0;
+}
+
+footer a {
+  color: var(--sun);
+  text-underline-offset: 0.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
